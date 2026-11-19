@@ -113699,6 +113699,26 @@ const HO_SO = [
     nguon: [
       "https://xhamster.com/pornstars/zoya-rathore"
     ]
+  },
+  {
+    slug: "shinkawa-chihiro",
+    tenDayDu: "Shinkawa Chihiro (新川千尋)",
+    tenThuongGoi: "Chihiro Shinkawa",
+    ngaySinh: "1966-11-30", // theo CSDL tổng hợp sinh nhật; tựa một số tác phẩm ghi tuổi khác (45–50) — xem GHI-CHU-DU-LIEU.md
+    queQuan: "", // một tựa tác phẩm ghi Hokkaido nhưng không đủ tin cậy — để trống, xem GHI-CHU-DU-LIEU.md
+    noiSong: "",
+    ngheNghiep: "Diễn viên",
+    nhomHoacCongTy: "", // chưa xác định được công ty quản lý từ nguồn chính thức
+    chieuCao: 175, // cm — nhất quán ở mọi nguồn (tác phẩm debut + CSDL)
+    canNang: "", // chưa có nguồn công khai đáng tin
+    soDo: "83–60–85", // số đo công bố trong tựa tác phẩm ELEG-018 (hãng SEX Agent, 2017)
+    mangXaHoi: [],
+    tieuSu: "Diễn viên AV dòng jukujo (người vợ trưởng thành), từng làm người mẫu thời trẻ. Debut tháng 3/2017 với tác phẩm JRZD-715 của hãng Center Village, được giới thiệu ở tuổi 50 với chiều cao nổi bật 175 cm. Sau đó xuất hiện trong các tác phẩm của Madonna, SEX Agent, Celeb no Tomo và Global Media Entertainment; dữ liệu FANZA ghi nhận các tác phẩm từ 2017 tới nay. Ngày sinh 1966-11-30 lấy theo CSDL tổng hợp sinh nhật (khớp mốc 50 tuổi lúc debut); tựa một số tác phẩm khác lại ghi cô 45–48 tuổi — mâu thuẫn chưa có nguồn chính thức phân xử, xem GHI-CHU-DU-LIEU.md.",
+    doTinCay: "trung-binh", // cờ nội bộ: không có Wikipedia/agency; dữ liệu tổng hợp từ FANZA + CSDL, ngày sinh còn mâu thuẫn giữa các nguồn
+    nguon: [
+      "https://www.videofanz.com/actress/1038731/",
+      "https://mostfamousbirthdays.com/chihiro-shinkawa-228482-age-height-born-details.php"
+    ]
   }
   // Thêm hồ sơ mới: sao chép một khối { ... } ở trên xuống đây,
   // sửa slug + các trường, và tạo thư mục images/<slug>/, videos/<slug>/.
