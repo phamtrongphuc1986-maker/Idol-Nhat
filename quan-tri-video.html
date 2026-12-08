@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản trị danh mục video — Idol Nhật Bản</title><link rel="stylesheet" href="style.css">
+<style>
+.admin{max-width:760px;margin:auto;padding:16px}.panel{background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:14px;margin:14px 0}
+label{display:block;margin:10px 0;color:#ddd}input,select{display:block;width:100%;padding:10px;margin-top:5px;background:#262626;color:#fff;border:1px solid #555;border-radius:8px}
+button{padding:10px 14px;border:0;border-radius:8px;background:#d6336c;color:white;font-weight:700;margin:5px 5px 5px 0}
+textarea{width:100%;min-height:220px;background:#111;color:#eee;border:1px solid #555;border-radius:8px;padding:10px}
+.small{color:#aaa;font-size:.9rem}
+</style></head><body>
+<header class="dau-trang"><h1>Quản trị danh mục video</h1><p class="phu-de">Công cụ tạo dữ liệu tĩnh cho website</p></header>
+<main class="admin">
+<p><a href="index.html">← Trang chủ</a> · <a href="video.html">Mở danh mục video</a></p>
+<div class="panel"><strong>Lưu ý:</strong> Công cụ này chỉ tạo dữ liệu trong trình duyệt hiện tại. Nó không tự ghi lên GitHub. Sau khi xuất, quản trị viên cần cập nhật file <code>video-data.js</code> trong repository. Chỉ thêm video có quyền nhúng/chia sẻ và hợp pháp.</div>
+<form id="form" class="panel">
+<label>Tên hiển thị<input id="title" required maxlength="160" placeholder="Tên video"></label>
+<label>Danh mục<select id="cat"><option>JAV</option><option>JAV HD</option><option>JAV Mom</option><option>Japan Mom</option><option>Japanese Mom</option></select></label>
+<label>Đường dẫn nhúng XHamster<input id="url" type="url" required placeholder="https://xhamster.com/embed/VIDEO_ID"></label>
+<button type="submit">Thêm video vào danh sách</button>
+</form>
+<div class="panel"><h2>Danh sách đã nhập</h2><p id="count" class="small">0 video</p><button id="export" type="button">Xuất file video-data.js</button><button id="clear" type="button">Xóa danh sách trên máy này</button><textarea id="output" readonly placeholder="Nội dung file xuất sẽ hiện ở đây..."></textarea></div>
+</main>
+<script>
+(function(){
+ const key='idol_nhat_video_admin_v1',form=document.getElementById('form'),title=document.getElementById('title'),cat=document.getElementById('cat'),url=document.getElementById('url'),out=document.getElementById('output'),count=document.getElementById('count');
+ let rows=[];try{rows=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(rows))rows=[];}catch(e){rows=[];}
+ function valid(s){try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='xhamster.com'&&/^\/embed\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)?u.href:null;}catch(e){return null;}}
+ function refresh(){count.textContent=rows.length+' video';out.value='window.IDOL_VIDEO_DATA = '+JSON.stringify(rows,null,2)+';\n';}
+ form.addEventListener('submit',e=>{e.preventDefault();const embed=valid(url.value.trim());if(!embed){alert('Chỉ chấp nhận URL nhúng HTTPS dạng https://xhamster.com/embed/VIDEO_ID');return;}rows.push({id:'vid-'+Date.now(),title:title.value.trim(),category:cat.value,embedUrl:embed});try{localStorage.setItem(key,JSON.stringify(rows));}catch(err){}form.reset();refresh();});
+ document.getElementById('export').addEventListener('click',()=>{refresh();const blob=new Blob([out.value],{type:'text/javascript;charset=utf-8'}),a=document.createElement('a'),obj=URL.createObjectURL(blob);a.href=obj;a.download='video-data.js';a.click();URL.revokeObjectURL(obj);});
+ document.getElementById('clear').addEventListener('click',()=>{if(confirm('Xóa toàn bộ danh sách đã lưu trên trình duyệt này?')){rows=[];try{localStorage.removeItem(key);}catch(e){}refresh();}});
+ refresh();
+})();
+</script></body></html>
