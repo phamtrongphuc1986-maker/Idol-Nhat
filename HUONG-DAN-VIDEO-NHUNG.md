@@ -14,3 +14,8 @@ Công cụ quản trị lưu danh sách tạm trong localStorage của trình du
 
 ## Chính sách
 Trang là 18+. Video được cung cấp từ nền tảng bên ngoài; Idol-Nhat không lưu trữ tệp video. Việc nhúng không đồng nghĩa nội dung đã được kiểm duyệt hoặc được website sở hữu.
+
+
+## Danh sách diễn viên Nhật Bản
+
+Trang `dien-vien-nhat-xhamster.html` dẫn tới danh mục quốc gia Nhật Bản do XHamster quản lý. Trang này mở nguồn gốc; có thể thử hiển thị iframe, nhưng nền tảng có thể chặn nhúng. Idol-Nhat không tự động sao chép hoặc thu thập dữ liệu/hình ảnh từ danh mục.
