@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Thư viện video 18+ — Idol Nhật Bản</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.video-wrap{max-width:1080px;margin:auto;padding:16px}
+.video-note{background:#3a1414;border:1px solid #a61e4d;color:#ffd1dc;border-radius:12px;padding:12px;margin:12px 0}
+.video-controls{display:grid;grid-template-columns:1fr;gap:10px;background:#1c1c1c;border:1px solid #333;border-radius:12px;padding:12px}
+.video-controls input,.video-controls select{width:100%;padding:11px;background:#262626;color:#fff;border:1px solid #555;border-radius:8px}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+.video-card{background:#1c1c1c;border:1px solid #333;border-radius:12px;overflow:hidden}
+.video-card h2{font-size:1rem;margin:10px 12px}
+.video-frame{aspect-ratio:16/9;background:#080808}
+.video-frame iframe{width:100%;height:100%;border:0}
+.video-meta{padding:0 12px 12px;color:#c9c2c9;font-size:.85rem}
+.video-empty{padding:24px;text-align:center;color:#c9c2c9;background:#1c1c1c;border-radius:12px}
+.video-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.video-top a{color:#f783ac}
+#gate{position:fixed;inset:0;z-index:99;background:#090909;display:grid;place-items:center;padding:20px}
+#gate[hidden]{display:none}
+.gate-card{max-width:460px;background:#1b1b1b;border:1px solid #733044;border-radius:16px;padding:22px;text-align:center}
+.gate-card button{background:#e03131;color:white;border:0;border-radius:9px;padding:12px 18px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="dau-trang"><h1>🌸 Thư viện video</h1><p class="phu-de">Danh mục liên kết nhúng từ nền tảng bên ngoài</p></header>
+<div id="gate">
+ <div class="gate-card">
+  <h2>🔞 Xác nhận độ tuổi 18+</h2>
+  <p>Trang này dành riêng cho người từ đủ 18 tuổi. Nội dung video do nền tảng bên ngoài cung cấp và chịu sự kiểm soát của nền tảng đó.</p>
+  <p>Nếu anh/chị chưa đủ 18 tuổi, vui lòng rời khỏi trang.</p>
+  <button id="accept" type="button">Tôi đã đủ 18 tuổi</button>
+  <p><a href="index.html">Quay về trang chủ</a></p>
+ </div>
+</div>
+<main class="video-wrap">
+ <div class="video-top"><p><a href="index.html">← Về trang chủ</a> · <a href="dien-vien-nhat-xhamster.html">Danh sách diễn viên Nhật Bản</a></p><p><a href="canh-bao-noi-dung.html">Cảnh báo &amp; chính sách 18+</a></p></div>
+ <div class="video-note">Video được nhúng từ XHamster; website không tải xuống hoặc lưu trữ tệp video. Chỉ quản trị viên thêm liên kết đã kiểm tra quyền sử dụng, độ tuổi và tính hợp pháp tại khu vực truy cập.</div>
+ <section class="video-controls">
+  <input id="q" type="search" placeholder="Tìm theo tên video...">
+  <select id="category"><option value="">Tất cả danh mục</option><option>JAV</option><option>JAV HD</option><option>JAV Mom</option><option>Japan Mom</option><option>Japanese Mom</option></select>
+ </section>
+ <p id="count" class="ket-qua" aria-live="polite"></p>
+ <section id="videos" class="video-grid"></section>
+</main>
+<footer class="chan-trang"><p>© 2026 Idol Nhật Bản (Idol-Nhat). Nội dung nhúng được cung cấp bởi bên thứ ba. <a href="canh-bao-noi-dung.html">Chính sách nội dung</a>.</p></footer>
+<script src="video-data.js"></script>
+<script>
+(function(){
+ const gate=document.getElementById('gate');
+ document.getElementById('accept').addEventListener('click',()=>{gate.hidden=true;});
+ const list=Array.isArray(window.IDOL_VIDEO_DATA)?window.IDOL_VIDEO_DATA:[];
+ const q=document.getElementById('q'),cat=document.getElementById('category'),root=document.getElementById('videos'),count=document.getElementById('count');
+ function safeEmbed(raw){
+  try{const u=new URL(raw);return u.protocol==='https:'&&u.hostname==='xhamster.com'&&/^\/embed\/[A-Za-z0-9_-]+\/?$/.test(u.pathname)?u.href:null;}catch(e){return null;}
+ }
+ function render(){
+  const term=q.value.trim().toLocaleLowerCase('vi'),category=cat.value;
+  const rows=list.filter(v=>(!category||v.category===category)&&(!term||String(v.title||'').toLocaleLowerCase('vi').includes(term)));
+  root.replaceChildren();count.textContent='Hiển thị '+rows.length+' video';
+  if(!rows.length){const p=document.createElement('p');p.className='video-empty';p.textContent=list.length?'Không tìm thấy video phù hợp.':'Chưa có video. Quản trị viên cần thêm dữ liệu trong video-data.js.';root.append(p);return;}
+  rows.forEach(v=>{
+   const src=safeEmbed(v.embedUrl);if(!src)return;
+   const card=document.createElement('article');card.className='video-card';
+   const frame=document.createElement('div');frame.className='video-frame';
+   const iframe=document.createElement('iframe');iframe.src=src;iframe.title=String(v.title||'Video nhúng');iframe.loading='lazy';iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';iframe.allowFullscreen=true;frame.append(iframe);
+   const h=document.createElement('h2');h.textContent=String(v.title||'Video không có tiêu đề');
+   const meta=document.createElement('div');meta.className='video-meta';meta.textContent=String(v.category||'Chưa phân loại');
+   card.append(frame,h,meta);root.append(card);
+  });
+ }
+ q.addEventListener('input',render);cat.addEventListener('change',render);render();
+})();
+</script>
+</body></html>
